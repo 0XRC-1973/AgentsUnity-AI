@@ -1,5 +1,6 @@
+from app.rag.retriever import semantic_rank_jobs
+
 def match_jobs(user_skills: list, target_role: str) -> list:
-    user_set = {s.lower() for s in user_skills}
     sample_jobs = [
         {
             "id": "job-101",
@@ -7,6 +8,7 @@ def match_jobs(user_skills: list, target_role: str) -> list:
             "company": "NeuralStack Systems",
             "location": "Bengaluru / Remote",
             "salary": "₹14 - 22 LPA",
+            "description": "Build autonomous multi-agent workflows, FastAPI microservices, React dashboards, and PostgreSQL vector pipelines.",
             "required_skills": ["Python", "React", "Node.js", "FastAPI", "PostgreSQL", "LangChain", "Docker", "AWS"]
         },
         {
@@ -15,6 +17,7 @@ def match_jobs(user_skills: list, target_role: str) -> list:
             "company": "SynthFlow Labs",
             "location": "Noida / Hybrid",
             "salary": "₹12 - 18 LPA",
+            "description": "Design RAG retrieval pipelines, embeddings indexing, REST APIs, and scalable Python backends.",
             "required_skills": ["Python", "FastAPI", "PostgreSQL", "RAG", "LangChain", "Git", "Kubernetes"]
         },
         {
@@ -23,21 +26,8 @@ def match_jobs(user_skills: list, target_role: str) -> list:
             "company": "VelocityAI Tech",
             "location": "Gurugram / Hybrid",
             "salary": "₹10 - 16 LPA",
+            "description": "Develop full-stack JavaScript applications integrating LLM APIs, cloud deployments, and distributed systems.",
             "required_skills": ["JavaScript", "React", "Node.js", "MongoDB", "Docker", "System Design", "CI/CD"]
         }
     ]
-
-    results = []
-    for job in sample_jobs:
-        req = job["required_skills"]
-        matched = [s for s in req if s.lower() in user_set]
-        missing = [s for s in req if s.lower() not in user_set]
-        score = int((len(matched) / len(req)) * 100)
-        results.append({
-            **job,
-            "match_score": score,
-            "matched_skills": matched,
-            "missing_skills": missing
-        })
-
-    return sorted(results, key=lambda x: x["match_score"], reverse=True)
+    return semantic_rank_jobs(user_skills, target_role, sample_jobs)

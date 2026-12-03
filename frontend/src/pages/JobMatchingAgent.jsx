@@ -14,7 +14,7 @@ export default function JobMatchingAgent() {
       <Sidebar />
       <main className="flex-grow-1 p-4">
         <h4 className="fw-bold mb-1">Semantic Job Matching Engine</h4>
-        <p className="text-secondary small mb-4">Precision skill alignment across live target roles.</p>
+        <p className="text-secondary small mb-4">Precision skill alignment & vector cosine similarity across target roles.</p>
         <div className="row g-3">
           {jobs.map((job) => (
             <div key={job.id} className="col-md-12">
@@ -26,7 +26,8 @@ export default function JobMatchingAgent() {
                   </div>
                   <div className="text-end">
                     <h3 className="fw-bold text-info mb-0">{job.match_score}%</h3>
-                    <span className="small text-secondary">Semantic Match</span>
+                    <span className="small text-secondary d-block">Hybrid Match</span>
+                    <div className="small text-info">Vector Cosine: {job.semantic_similarity}%</div>
                   </div>
                 </div>
                 <div className="mt-2 d-flex flex-wrap gap-2">

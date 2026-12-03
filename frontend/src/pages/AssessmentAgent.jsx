@@ -5,20 +5,38 @@ import api from '../services/api';
 export default function AssessmentAgent() {
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [result, setResult] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     api.get('/agents/assessment').then(({ data }) => setQuestions(data.questions || []));
   }, []);
 
-  const score = questions.reduce((acc, q) => (answers[q.id] === q.answer ? acc + 1 : acc), 0);
+  const handleSubmit = async () => {
+    setSubmitting(true);
+    const score = questions.reduce((acc, q) => (answers[q.id] === q.answer ? acc + 1 : acc), 0);
+    const testedSkills = [...new Set(questions.map((q) => q.skill))];
+
+    try {
+      const { data } = await api.post('/agents/assessment/submit', {
+        score,
+        total_questions: questions.length,
+        tested_skills: testedSkills,
+      });
+      setResult({ score, total: questions.length, ...data });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <div className="d-flex">
       <Sidebar />
       <main className="flex-grow-1 p-4">
         <h4 className="fw-bold mb-1">Assessment Agent — Skill Verification</h4>
-        <p className="text-secondary small mb-4">Prove your extracted skills with adaptive technical checks.</p>
+        <p className="text-secondary small mb-4">
+          Prove your extracted skills — passing boosts skill proficiency & updates Career Readiness in PostgreSQL.
+        </p>
 
         {questions.map((q) => (
           <div key={q.id} className="au-card p-4 mb-3">
@@ -41,14 +59,14 @@ export default function AssessmentAgent() {
         ))}
 
         {questions.length > 0 && (
-          <button onClick={() => setSubmitted(true)} className="btn btn-info fw-semibold">
-            Submit Assessment
+          <button onClick={handleSubmit} className="btn btn-info fw-semibold" disabled={submitting}>
+            {submitting ? 'Persisting Results...' : 'Submit & Update Readiness'}
           </button>
         )}
 
-        {submitted && (
+        {result && (
           <div className="alert alert-success mt-3">
-            Verification Score: <strong>{score} / {questions.length}</strong> ({Math.round((score / questions.length) * 100)}%)
+            Verification Score: <strong>{result.score} / {result.total} ({result.percentage}%)</strong> — Updated Career Readiness: <strong>{result.readiness_score}%</strong>
           </div>
         )}
       </main>
