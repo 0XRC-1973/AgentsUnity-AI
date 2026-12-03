@@ -9,6 +9,7 @@ import AssessmentAgent from './pages/AssessmentAgent';
 import JobMatchingAgent from './pages/JobMatchingAgent';
 import InterviewAgent from './pages/InterviewAgent';
 import CareerAgent from './pages/CareerAgent';
+import Profile from './pages/Profile';
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/jobs" element={<PrivateRoute><JobMatchingAgent /></PrivateRoute>} />
           <Route path="/interview" element={<PrivateRoute><InterviewAgent /></PrivateRoute>} />
           <Route path="/career" element={<PrivateRoute><CareerAgent /></PrivateRoute>} />
+          <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
           <Route path="*" element={<Navigate to="/dashboard" />} />
         </Routes>
       </BrowserRouter>

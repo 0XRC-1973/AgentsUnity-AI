@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import UserAvatar from '../components/UserAvatar';
 import api from '../services/api';
 
 const agents = [
@@ -27,15 +28,26 @@ export default function Dashboard() {
       <Sidebar />
       <main className="flex-grow-1 p-4">
         <div className="d-flex justify-content-between align-items-center mb-4">
-          <div>
-            <h4 className="fw-bold mb-1">Welcome back, {user?.full_name}</h4>
-            <p className="text-secondary small mb-0">
-              Target Track: <span className="text-info fw-semibold">{overview?.target_role || user?.target_role}</span>
-            </p>
+          <div className="d-flex align-items-center gap-3">
+            <Link to="/profile" title="Edit Profile">
+              <UserAvatar user={user} size={52} />
+            </Link>
+            <div>
+              <h4 className="fw-bold mb-1">Welcome back, {user?.full_name}</h4>
+              <p className="text-secondary small mb-0">
+                Target Track: <span className="text-info fw-semibold">{overview?.target_role || user?.target_role}</span>
+              </p>
+            </div>
           </div>
-          <button onClick={logout} className="btn btn-outline-danger btn-sm">
-            <i className="bi bi-box-arrow-right me-1"></i> Logout
-          </button>
+
+          <div className="d-flex align-items-center gap-2">
+            <Link to="/profile" className="btn btn-outline-info btn-sm">
+              <i className="bi bi-person-circle me-1"></i> Profile
+            </Link>
+            <button onClick={logout} className="btn btn-outline-danger btn-sm">
+              <i className="bi bi-box-arrow-right me-1"></i> Logout
+            </button>
+          </div>
         </div>
 
         <div className="row g-3 mb-4">

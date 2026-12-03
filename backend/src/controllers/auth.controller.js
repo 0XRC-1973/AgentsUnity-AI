@@ -112,7 +112,7 @@ const getCurrentUser = async (req, res) => {
     const result = await pool.query(
       `SELECT u.id, u.full_name, u.email, u.role, u.created_at,
               p.target_role, p.experience_years, p.education, p.bio,
-              p.github_url, p.linkedin_url, p.readiness_score
+              p.github_url, p.linkedin_url, p.readiness_score, p.avatar_url
        FROM users u
        LEFT JOIN user_profiles p ON u.id = p.user_id
        WHERE u.id = $1`,
